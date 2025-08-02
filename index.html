@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BIRTHDAY INVITATION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff0f5;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1.2s ease;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .flap {
+            width: 100%;
+            height: 50%;
+            background: #f8c8dc;
+            position: absolute;
+            top: 0;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            z-index: 3;
+            transition: transform 1s ease;
+        }
+
+        .body {
+            width: 100%;
+            height: 100%;
+            background: #f4aaba;
+            position: absolute;
+            z-index: 1;
+            border: 2px solid #f8c8dc;
+            border-radius: 8px;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 20px;
+            background: #d94c94;
+            border-radius: 10px;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #d94c94;
+            transform: rotate(45deg);
+        }
+
+        .ribbon::before {
+            left: -10px;
+        }
+
+        .ribbon::after {
+            right: -10px;
+        }
+
+        .invited-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            background-color: #fff0f5;
+            color: #d94c94;
+            border: 2px solid #d94c94;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .invitation-image {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 2px solid #f8c8dc;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 20;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .invitation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Desktop & landscape mode: full A4 size */
+        @media (min-width: 800px),
+        (orientation: landscape) {
+            .invitation-image {
+                width: 595px;
+                height: 842px;
+            }
+        }
+
+        /* Mobile portrait: scaled down A4 */
+        @media (max-width: 799px) and (orientation: portrait) {
+            .invitation-image {
+                width: 90vw;
+                height: calc(90vw * 1.414);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="flap" id="flap"></div>
+            <div class="body"></div>
+            <div class="ribbon"></div>
+            <button class="invited-button" onclick="openEnvelope()">You're Invited</button>
+        </div>
+
+        <div class="invitation-image" id="invitationImage">
+            <img src="background.jpg" alt="Invitation">
+        </div>
+
+        <!-- Local audio file -->
+        <audio id="backgroundMusic" src="music.mp3" preload="auto"></audio>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const flap = document.getElementById('flap');
+            const envelope = document.getElementById('envelope');
+            const invitationImage = document.getElementById('invitationImage');
+            const music = document.getElementById('backgroundMusic');
+
+            // Animate flap
+            flap.style.transform = 'rotateX(-180deg)';
+
+            // After animation, hide envelope and show image
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                invitationImage.style.display = 'block';
+
+                // Play music after user interaction
+                music.play().catch(error => {
+                    console.warn('Autoplay blocked:', error);
+                });
+            }, 1000);
+        }
+    </script>
+
+</body>
+
+</html>
